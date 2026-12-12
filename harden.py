@@ -44,6 +44,7 @@ def disableRootLogin():
         content = content.replace("#PermitRootLogin prohibit-password", "PermitRootLogin no")
         # digital ocean and maybe other hosts may allow root login and have already changed it
         content = content.replace("PermitRootLogin yes", "PermitRootLogin no")
+        content = content.replace("#PasswordAuthentication yes", "PasswordAuthentication no")
         content = content.replace("PasswordAuthentication yes", "PasswordAuthentication no")
         sshd_config.seek(0)
         sshd_config.write(content)
